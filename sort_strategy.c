@@ -5,12 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: masik <masik@student.42istanbul.com.tr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/19 00:09:45 by masik             #+#    #+#             */
-/*   Updated: 2026/09/25 16:56:30 by masik            ###   ########.fr       */
+/*   Created: 2026/11/28 15:09:48 by masik             #+#    #+#             */
+/*   Updated: 2026/11/28 15:10:38 by masik            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "Push_Swap.h"
 
 #include "Push_Swap.h"
 
@@ -44,7 +42,7 @@ void	sort_stack(t_stack **a, t_stack **b, int flag, t_bench *bench)
 {
 	if (!a || !*a || !b || is_sorted(*a))
 		return ;
-	if (stack_size(*a) <= 5)
+	if (flag == 0 && stack_size(*a) <= 5)
 	{
 		sort_small(a, b, bench);
 		return ;
