@@ -38,6 +38,7 @@ typedef struct s_bench
 	int	rrr;
 	int	total;
 	int	is_bench;
+	int	is_small_sort;
 }	t_bench;
 
 void	sa(t_stack **a, t_bench *bench);

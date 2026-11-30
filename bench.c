@@ -27,11 +27,14 @@ void	init_bench(t_bench *bench)
 	bench->rrr = 0;
 	bench->total = 0;
 	bench->is_bench = 0;
+	bench->is_small_sort = 0;
 }
 
-static void	print_strategy(int flag, double disorder)
+static void	print_strategy(int flag, double disorder, int is_small_sort)
 {
-	if (flag == 1)
+	if (is_small_sort)
+		ft_putstr_fd("[bench] strategy:\tAdaptive / Small Sort / O(1)\n", 2);
+	else if (flag == 1)
 		ft_putstr_fd("[bench] strategy:\tSimple / O(n^2)\n", 2);
 	else if (flag == 2)
 		ft_putstr_fd("[bench] strategy:\tMedium / O(n sqrt(n))\n", 2);
@@ -94,7 +97,7 @@ void	print_bench(t_bench *bench, double disorder, int flag)
 		ft_putstr_fd("0", 2);
 	ft_putnbr_fd(percentage % 100, 2);
 	ft_putstr_fd("%\n", 2);
-	print_strategy(flag, disorder);
+	print_strategy(flag, disorder, bench->is_small_sort);
 	ft_putstr_fd("[bench] total_ops:\t", 2);
 	ft_putnbr_fd(bench->total, 2);
 	ft_putstr_fd("\n", 2);

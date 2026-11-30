@@ -44,6 +44,8 @@ void	sort_stack(t_stack **a, t_stack **b, int flag, t_bench *bench)
 		return ;
 	if (flag == 0 && stack_size(*a) <= 5)
 	{
+		if (bench)
+			bench->is_small_sort = 1;
 		sort_small(a, b, bench);
 		return ;
 	}
